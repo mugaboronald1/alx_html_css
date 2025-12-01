@@ -1,0 +1,484 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Source Sans Pro', sans-serif;
+  color: white;
+  background-color: #07060F;
+  overflow-x: hidden;
+}
+
+/* Header */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 80px;
+  z-index: 100;
+}
+
+.header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  height: 30px;
+  width: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: url("images/Object.png") center -40px / cover no-repeat;
+  background-color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding-bottom: 50px;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 50px;
+  padding-top: 100px;
+}
+
+.hero-content h1 {
+  font-size: 5rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.btn {
+  background: linear-gradient(90deg, #9C3DCC 0%, #6F00CF 100%);
+  color: white;
+  text-decoration: none;
+  padding: 15px 35px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(100, 0, 200, 0.4);
+}
+
+.learn-from-pros {
+    position: relative;
+    z-index: 2;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #AB88FF;
+    margin-bottom: 50px;
+    margin-top: 0;
+}
+
+/* Profiles */
+.profiles {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 0 40px;
+  margin-bottom: 20px;
+}
+
+.profile {
+  text-align: center;
+  flex: 0 0 auto;
+  width: 200px;
+  padding-bottom: 10px;
+}
+
+.profile img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #6F00CF;
+}
+
+.profile h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.profile p {
+  font-size: 0.9rem;
+  color: #B0B0B0;
+  line-height: 1.4;
+}
+
+/* Testimonial Section */
+.testimonial-section {
+  background-color: #9747FF;
+  padding: 70px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.testimonial-content {
+  display: flex;
+  align-items: center;
+  max-width: 900px;
+  width: 100%;
+  padding: 0 20px;
+  gap: 50px;
+}
+
+.testimonial-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.testimonial-text {
+  text-align: left;
+}
+
+.quote {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.person-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.person-title {
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tutorials Section */
+.tutorials-section {
+  background-color: #FFFFFF;
+  padding: 100px 80px;
+  text-align: center;
+  color: #07060F;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 80px;
+}
+
+.purple-text {
+  color: #9747FF;
+}
+
+.video-cards-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.video-card {
+  width: 250px;
+  text-align: left;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+}
+
+.video-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 15px;
+}
+
+.video-thumbnail img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+}
+
+.video-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 15px 10px 15px;
+  color: #07060F;
+}
+
+.video-description {
+  font-size: 0.9rem;
+  color: #8C8C8C;
+  line-height: 1.5;
+  margin: 0 15px 15px 15px;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  margin: 0 15px 15px 15px;
+}
+
+.author-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.author-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #9747FF;
+}
+
+.rating-duration {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 15px 0 15px;
+  padding-bottom: 20px;
+}
+
+.rating-stars {
+  width: 80px;
+  height: auto;
+}
+
+.duration {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #8C8C8C;
+}
+
+/* Membership Section */
+.membership-section {
+  background-color: #07060F;
+  padding: 100px 80px;
+  text-align: center;
+  color: white;
+}
+
+.section-title-membership {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 80px;
+  color: white;
+}
+
+.benefits-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 50px;
+  margin-bottom: 70px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.benefit-card {
+  width: 200px;
+  text-align: center;
+}
+
+.benefit-icon {
+  width: 50px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.benefit-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.benefit-card p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.btn-membership {
+  background: linear-gradient(90deg, #9C3DCC 0%, #6F00CF 100%);
+  color: white;
+  text-decoration: none;
+  padding: 15px 35px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.btn-membership:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(100, 0, 200, 0.4);
+}
+
+/* FAQ Section */
+.faq-section {
+  background-color: #FFFFFF; /* White background */
+  padding: 100px 80px;
+  text-align: center;
+  color: #07060F; /* Dark text for FAQ */
+}
+
+.faq-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 80px;
+}
+
+.faq-container {
+  display: flex;
+  justify-content: center;
+  gap: 80px; /* Space between columns */
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.faq-column {
+  flex: 1; /* Each column takes equal space */
+  max-width: 450px; /* Max width for each column */
+  text-align: left;
+}
+
+.faq-item {
+  margin-bottom: 40px; /* Space between FAQ items */
+}
+
+.faq-item h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #07060F;
+  margin-bottom: 15px;
+}
+
+.faq-item p {
+  font-size: 0.95rem;
+  color: #8C8C8C;
+  line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+  background-color: #07060F; /* Dark background */
+  padding: 40px 80px;
+  text-align: center;
+  color: white;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto 30px auto; /* Center content and add space above copyright */
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.footer-smile-icon {
+  width: 40px; /* Adjust size of smile icon */
+  height: auto;
+  margin-right: 10px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 20px;
+  margin-left: 20px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #9747FF; /* Hover effect for social icons */
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}

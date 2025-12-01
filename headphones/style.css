@@ -1,0 +1,282 @@
+/* styles.css - reset + variables + header/hero */
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Custom Properties (Variables) */
+:root {
+    --max-width: 1000px;
+    --accent: #FF6565;
+    --bg-dark: #071629; /* Dark background color based on Figma for text readability */
+    --text-color-light: #FFFFFF;
+    --font-family-sans: 'Source Sans Pro', sans-serif;
+    --font-family-spin-cycle: 'Spin Cycle OT', sans-serif; /* Placeholder, will need @font-face if local */
+    --container-padding: 20px;
+}
+
+/* Base Styles */
+html, body {
+    height: 100%;
+    font-family: var(--font-family-sans);
+    color: var(--text-color-light); /* Default text color for hero is light */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6; /* Adjust line height for better readability */
+    background-color: var(--bg-dark); /* Ensure body has a dark background by default */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* Header/Hero Section */
+.hero {
+    /* Use a dark background color as a fallback and for areas not covered by the image */
+    background-color: var(--bg-dark);
+    /* Corrected image usage based on your directory and output */
+    background-image: url('images/headphones_hero_1.jpg');
+    background-repeat: no-repeat;
+    background-position: center top; /* Align to top for better visual */
+    background-size: cover; /* Cover the entire area */
+    min-height: 100vh; /* Make hero cover full viewport height */
+    display: flex;
+    flex-direction: column; /* Stack header-container and hero-content vertically */
+    padding-bottom: 80px; /* Space at the bottom of the hero section */
+    position: relative; /* For absolute positioning if needed, and overlay */
+}
+
+/* Overlay for better text readability if background image is busy */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Cover the entire hero section */
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15)); /* Darker at top, fading down */
+    pointer-events: none; /* Allow interaction with elements below */
+    z-index: 1; /* Place below content, above background */
+}
+
+.hero .header-container,
+.hero .hero-content {
+    position: relative; /* Ensure these are above the overlay */
+    z-index: 2;
+}
+
+
+/* Header Container (Navigation & Logo) */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px; /* Space from top as per common designs */
+    padding-bottom: 60px; /* Space between header nav and hero text */
+}
+
+.logo img {
+    height: 32px; /* Adjust logo height as per Figma */
+    width: auto; /* Maintain aspect ratio */
+}
+
+/* Navigation */
+.main-nav .nav-list {
+    display: flex;
+    gap: 40px; /* Space between nav items as per Figma */
+}
+
+.nav-link {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color-light);
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link:active {
+    color: var(--accent); /* Required interaction */
+}
+
+/* Hero Content */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center horizontally */
+    text-align: center;
+    flex-grow: 1; /* Allows it to take up available vertical space */
+    justify-content: center; /* Vertically center content within its flex space */
+}
+
+.hero-title {
+    font-size: 44px; /* Adjust as per Figma */
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    max-width: 700px; /* Limit width of heading */
+}
+
+.hero-subtitle {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    max-width: 650px;
+}
+
+.hero-description {
+    font-size: 16px;
+    font-weight: 300;
+    max-width: 650px;
+    margin-top: 40px;
+    line-height: 2; /* Increased line-height for readability */
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 30px; /* As per Figma button size */
+    border-radius: 22px; /* Rounded corners as per Figma */
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.3s ease; /* For hover effect */
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--text-color-light);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+    opacity: 0.9; /* Required interaction */
+}
+
+
+/* --- Responsive Design for Tablet (e.g., up to 900px, adjust as needed) --- */
+@media (max-width: 900px) {
+    .hero {
+        /* Use headphones_hero_1.jpg for tablet as well, or another specific if available */
+        background-image: url('images/headphones_hero_1.jpg');
+        min-height: 80vh; /* Adjust for tablet */
+        padding-bottom: 60px;
+    }
+    .header-container {
+        padding-top: 30px;
+        padding-bottom: 40px;
+    }
+    .hero-title {
+        font-size: 38px;
+    }
+    .hero-description {
+        margin-top: 30px;
+    }
+}
+
+
+/* --- Responsive Design for Mobile (480px or less) --- */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px; /* Reduced padding for mobile */
+    }
+
+    .hero {
+        /* Use headphones_hero_2.jpg for mobile based on typical mobile-specific images */
+        background-image: url('images/headphones_hero_2.jpg'); /* Using headphones_hero_2 for mobile, assuming it's a closer crop or different shot */
+        min-height: 85vh; /* Adjust for mobile */
+        padding-bottom: 40px;
+        background-position: 70% top; /* Adjust background position for better focus on mobile */
+    }
+
+    .header-container {
+        /* On mobile, for now, we'll keep the logo left and nav hidden */
+        justify-content: flex-start; /* Align logo to the start */
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .main-nav {
+        display: none; /* Hide desktop navigation on mobile (no JS for now) */
+    }
+
+    .logo img {
+        height: 28px; /* Slightly smaller logo on mobile */
+    }
+
+    .hero-content {
+        justify-content: flex-start; /* Start content higher on mobile */
+        padding-top: 20px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin-top: 25px;
+        line-height: 1.8;
+    }
+
+    .btn {
+        padding: 10px 25px; /* Slightly smaller button on mobile */
+        font-size: 13px;
+    }
+}
+
+/* Custom font-face for Spin Cycle OT if it's a local font */
+/*
+@font-face {
+    font-family: 'Spin Cycle OT';
+    src: url('fonts/Spin-Cycle-OT.woff2') format('woff2'),
+         url('fonts/Spin-Cycle-OT.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+*/
+
+/* Accessibility: focus states */
+a:focus, button:focus {
+  outline: 3px solid rgba(255,101,101,0.5); /* Slightly stronger outline */
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* General page structure (placeholders) */
+main {
+    background-color: var(--text-color-light); /* Assuming other sections have light background */
+    color: #333; /* Default text color for main content */
+    padding-bottom: 80px; /* General padding */
+}
+
+.site-footer {
+    padding: 40px 0;
+    background-color: var(--bg-dark); /* Dark footer background */
+    color: var(--text-color-light);
+    text-align: center;
+    font-size: 14px;
+}
